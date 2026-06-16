@@ -5,14 +5,18 @@ on:
     branches: [ main, develop ]
   pull_request:
     branches: [ main ]
-  workflow_dispatch:        # allow manual trigger from GitHub UI
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-
-  # ──────────────────────────────────────────────────────────────
-  # STAGE 1 — Deploy app to kind cluster
-  # Shared across all three test jobs via a reusable setup step
-  # ──────────────────────────────────────────────────────────────
 
   robot-smoke:
     name: Robot Framework — Smoke Tests
@@ -40,10 +44,7 @@ jobs:
           kubectl apply -f k8s/service.yaml
 
       - name: Wait for deployment to be ready
-        run: |
-          kubectl rollout status deployment/task-manager --timeout=120s
-          kubectl get pods
-          kubectl get service task-manager
+        run: kubectl rollout status deployment/task-manager --timeout=120s
 
       - name: Port-forward service to localhost
         run: |
@@ -61,7 +62,7 @@ jobs:
           cd robot-tests
           pip install -r requirements.txt
 
-      - name: Install Chrome and ChromeDriver
+      - name: Install Chrome
         uses: browser-actions/setup-chrome@v1
 
       - name: Run Robot smoke tests
@@ -74,15 +75,20 @@ jobs:
             --variable HEADLESS:True \
             tests/
 
-      - name: Upload Robot results
+      - name: Generate Allure results from Robot output
+        if: always()
+        run: |
+          pip install allure-robotframework
+          cd robot-tests
+          python -m allure_robotframework --dir results/allure-results results/output.xml
+
+      - name: Upload Robot Allure results
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: robot-results
-          path: robot-tests/results/
+          name: robot-allure-results
+          path: robot-tests/results/allure-results/
           retention-days: 7
-
-  # ──────────────────────────────────────────────────────────────
 
   cucumber-smoke:
     name: Cucumber (pytest-bdd) — Smoke Tests
@@ -128,7 +134,7 @@ jobs:
           cd cucumber-tests
           pip install -r requirements.txt
 
-      - name: Install Chrome and ChromeDriver
+      - name: Install Chrome
         uses: browser-actions/setup-chrome@v1
 
       - name: Run Cucumber smoke tests
@@ -139,19 +145,15 @@ jobs:
           pytest tests/ \
             -m smoke \
             -v \
-            --html=reports/report.html \
-            --self-contained-html \
             --alluredir=reports/allure-results
 
-      - name: Upload Cucumber results
+      - name: Upload Cucumber Allure results
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cucumber-results
-          path: cucumber-tests/reports/
+          name: cucumber-allure-results
+          path: cucumber-tests/reports/allure-results/
           retention-days: 7
-
-  # ──────────────────────────────────────────────────────────────
 
   playwright-smoke:
     name: Playwright — Smoke Tests
@@ -207,26 +209,111 @@ jobs:
           pytest tests/ \
             -m smoke \
             -v \
-            --html=reports/report.html \
-            --self-contained-html \
             --alluredir=reports/allure-results
 
-      - name: Upload Playwright results
+      - name: Upload Playwright Allure results
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-results
-          path: playwright-tests/reports/
+          name: playwright-allure-results
+          path: playwright-tests/reports/allure-results/
           retention-days: 7
 
-  # ──────────────────────────────────────────────────────────────
-  # STAGE 2 — Summary job, runs after all three
-  # ──────────────────────────────────────────────────────────────
+  publish-report:
+    name: Publish Allure Report to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: [ robot-smoke, cucumber-smoke, playwright-smoke ]
+    if: always()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Robot Allure results
+        uses: actions/download-artifact@v4
+        if: always()
+        with:
+          name: robot-allure-results
+          path: allure-results/robot/
+        continue-on-error: true
+
+      - name: Download Cucumber Allure results
+        uses: actions/download-artifact@v4
+        if: always()
+        with:
+          name: cucumber-allure-results
+          path: allure-results/cucumber/
+        continue-on-error: true
+
+      - name: Download Playwright Allure results
+        uses: actions/download-artifact@v4
+        if: always()
+        with:
+          name: playwright-allure-results
+          path: allure-results/playwright/
+        continue-on-error: true
+
+      - name: Merge all results into one folder
+        run: |
+          mkdir -p allure-merged
+          cp -r allure-results/robot/*      allure-merged/ 2>/dev/null || true
+          cp -r allure-results/cucumber/*   allure-merged/ 2>/dev/null || true
+          cp -r allure-results/playwright/* allure-merged/ 2>/dev/null || true
+          ls -la allure-merged/
+
+      - name: Install Allure CLI
+        run: |
+          wget -q https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz
+          tar -zxf allure-2.29.0.tgz
+          sudo mv allure-2.29.0 /opt/allure
+          sudo ln -s /opt/allure/bin/allure /usr/local/bin/allure
+          allure --version
+
+      - name: Fetch previous Allure history
+        run: |
+          git fetch origin gh-pages 2>/dev/null || true
+          if git show-ref --quiet refs/remotes/origin/gh-pages; then
+            git checkout origin/gh-pages -- allure-report/history 2>/dev/null || true
+            if [ -d "allure-report/history" ]; then
+              cp -r allure-report/history allure-merged/history
+              echo "History restored from gh-pages"
+            fi
+          else
+            echo "No previous gh-pages history — first run"
+          fi
+
+      - name: Generate Allure HTML report
+        run: |
+          allure generate allure-merged --clean -o allure-report
+          ls -la allure-report/
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: allure-report/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Print report URL
+        run: |
+          echo "══════════════════════════════════════════════"
+          echo "  Allure Report published:"
+          echo "  https://richa-sahu.github.io/task-manager/"
+          echo "══════════════════════════════════════════════"
+          echo "  Robot      : ${{ needs.robot-smoke.result }}"
+          echo "  Cucumber   : ${{ needs.cucumber-smoke.result }}"
+          echo "  Playwright : ${{ needs.playwright-smoke.result }}"
+          echo "══════════════════════════════════════════════"
 
   summary:
     name: Test Summary
     runs-on: ubuntu-latest
-    needs: [ robot-smoke, cucumber-smoke, playwright-smoke ]
+    needs: [ robot-smoke, cucumber-smoke, playwright-smoke, publish-report ]
     if: always()
 
     steps:
@@ -238,6 +325,7 @@ jobs:
           echo "  Robot Framework : ${{ needs.robot-smoke.result }}"
           echo "  Cucumber        : ${{ needs.cucumber-smoke.result }}"
           echo "  Playwright      : ${{ needs.playwright-smoke.result }}"
+          echo "  Pages deploy    : ${{ needs.publish-report.result }}"
           echo "══════════════════════════════════════"
           if [ "${{ needs.robot-smoke.result }}"     != "success" ] || \
              [ "${{ needs.cucumber-smoke.result }}"  != "success" ] || \
