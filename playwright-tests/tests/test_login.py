@@ -2,19 +2,19 @@ import pytest
 from pages.login_page import LoginPage
 from pages.tasks_page import TasksPage
 
-
+@pytest.mark.smoke
 def test_login_page_loads(login_page):
     assert login_page.get_title() == "Login — Task Manager"
     assert login_page.is_visible(login_page.USERNAME)
     assert login_page.is_visible(login_page.PASSWORD)
     assert login_page.is_visible(login_page.LOGIN_BTN)
 
-
+@pytest.mark.smoke
 def test_valid_login_admin(login_page):
     login_page.login("admin", "password123")
     login_page.login_should_succeed()
 
-
+@pytest.mark.smoke
 def test_welcome_message_shows_username(login_page):
     login_page.login("admin", "password123")
     login_page.login_should_succeed()

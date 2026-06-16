@@ -1,12 +1,12 @@
 import pytest
 from pages.tasks_page import TasksPage
 
-
+@pytest.mark.smoke
 def test_tasks_page_loads(tasks_page):
     tasks_page.is_loaded()
     assert tasks_page.get_welcome_username() == "admin"
 
-
+@pytest.mark.smoke
 def test_add_single_task(tasks_page):
     tasks_page.add_task("Buy groceries")
     assert tasks_page.is_task_present("Buy groceries")
@@ -38,7 +38,7 @@ def test_empty_submit_shows_error(tasks_page):
     tasks_page.click(tasks_page.ADD_BTN)
     assert tasks_page.is_error_visible()
 
-
+@pytest.mark.smoke
 def test_delete_a_task(tasks_page):
     tasks_page.add_task("Task to delete")
     tasks_page.delete_task("Task to delete")
