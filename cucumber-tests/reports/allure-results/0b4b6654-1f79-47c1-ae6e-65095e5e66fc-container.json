@@ -1,0 +1,1 @@
+{"uuid": "0a8f1944-aa66-414a-af04-5ddb32d86336", "befores": [{"name": "pytestbdd_stepdef_then_the username field should be visible", "status": "passed", "start": 1781515062747, "stop": 1781515062747}], "afters": [{"name": "pytestbdd_stepdef_then_the username field should be visible::<lambda>", "start": 1781515062770}], "start": 1781515062747, "stop": 1781515062770}

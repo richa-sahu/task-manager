@@ -1,0 +1,1 @@
+{"uuid": "094f356c-6c73-45a4-adab-dacd86f6c52b", "befores": [{"name": "pytestbdd_stepdef_when_I add the task \"{task_text}\"", "status": "passed", "start": 1781514613251, "stop": 1781514613251}], "afters": [{"name": "pytestbdd_stepdef_when_I add the task \"{task_text}\"::<lambda>", "start": 1781514613328}], "start": 1781514613251, "stop": 1781514613328}

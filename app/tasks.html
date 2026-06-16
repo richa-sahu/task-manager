@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FFFDF8;
+      --border: #D6D0C0;
+      --text-primary: #1A1916;
+      --text-secondary: #6B6760;
+      --accent: #2C5F2E;
+      --accent-light: #EAF3DE;
+      --danger: #993C1D;
+      --danger-light: #FAECE7;
+      --tag-bg: #E8E3D8;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+
+    #task-input {
+      flex: 1;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #task-input:focus {
+      border-color: var(--accent);
+    }
+
+    #task-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    #add-btn {
+      height: 46px;
+      padding: 0 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    #add-btn:hover { opacity: 0.88; }
+    #add-btn:active { transform: scale(0.97); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    .divider span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    #task-count {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--text-secondary);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    #task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 40px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background 0.15s;
+      animation: slideIn 0.2s ease;
+    }
+
+    .task-item:hover { background: var(--accent-light); border-color: #97C459; }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .task-id {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background: var(--tag-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .empty-state .icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+    #error-msg {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--danger);
+      margin-top: -1rem;
+      margin-bottom: 0.75rem;
+      padding-left: 4px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    footer code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* ── Top nav ── */
+    .top-nav {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0 2px;
+    }
+
+    .welcome-msg {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .welcome-msg strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    #logout-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    #logout-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav" id="top-nav">
+    <span class="welcome-msg">Welcome, <strong id="username-display"></strong></span>
+    <button id="logout-btn">Log out</button>
+  </div>
+
+  <header>
+    <h1>Task Manager</h1>
+    <p>Automation Practice App</p>
+  </header>
+
+  <div class="card" id="main-card">
+
+    <div class="add-form">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Enter a task…"
+        aria-label="New task input"
+        autocomplete="off"
+        maxlength="120"
+      />
+      <button id="add-btn" aria-label="Add task">Add Task</button>
+    </div>
+
+    <p id="error-msg" role="alert">Please enter a task before adding.</p>
+
+    <div class="divider">
+      <span>Tasks</span>
+      <span id="task-count">0</span>
+    </div>
+
+    <ul id="task-list" aria-label="Task list">
+      <li class="empty-state" id="empty-state">
+        <span class="icon">📋</span>
+        No tasks yet. Add one above!
+      </li>
+    </ul>
+
+  </div>
+
+  <footer>
+    IDs are auto-assigned &mdash; use <code>data-task-id</code> or <code>class="task-item"</code> for selectors
+  </footer>
+
+  <script>
+    // ── Auth guard ──────────────────────────────────────────────
+    const loggedInUser = sessionStorage.getItem('tm_user');
+    if (!loggedInUser) {
+      window.location.replace('login.html');
+    } else {
+      document.getElementById('username-display').textContent = loggedInUser;
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('tm_user');
+      window.location.replace('login.html');
+    });
+
+    // ── Task Manager logic ──────────────────────────────────────
+    let taskCounter = 0;
+    const input     = document.getElementById('task-input');
+    const addBtn    = document.getElementById('add-btn');
+    const taskList  = document.getElementById('task-list');
+    const taskCount = document.getElementById('task-count');
+    const errorMsg  = document.getElementById('error-msg');
+    const emptyState= document.getElementById('empty-state');
+
+    function updateCount() {
+      const count = taskList.querySelectorAll('.task-item').length;
+      taskCount.textContent = count;
+      emptyState.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function addTask() {
+      const text = input.value.trim();
+      if (!text) {
+        errorMsg.style.display = 'block';
+        input.focus();
+        return;
+      }
+      errorMsg.style.display = 'none';
+      taskCounter++;
+
+      const li = document.createElement('li');
+      li.className = 'task-item';
+      li.setAttribute('data-task-id', `task-${taskCounter}`);
+      li.setAttribute('role', 'listitem');
+
+      li.innerHTML = `
+        <input type="checkbox" class="task-checkbox" aria-label="Mark task done" />
+        <span class="task-text">${escapeHtml(text)}</span>
+        <span class="task-id">#${taskCounter}</span>
+        <button class="delete-btn" aria-label="Delete task">✕</button>
+      `;
+
+      li.querySelector('.task-checkbox').addEventListener('change', function () {
+        li.classList.toggle('done', this.checked);
+      });
+      li.querySelector('.delete-btn').addEventListener('click', function () {
+        li.remove();
+        updateCount();
+      });
+
+      taskList.appendChild(li);
+      input.value = '';
+      updateCount();
+      input.focus();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    addBtn.addEventListener('click', addTask);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+  </script>
+
+</body>
+</html>

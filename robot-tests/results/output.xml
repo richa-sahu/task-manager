@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on darwin)" generated="2026-06-15T17:56:02.397955" rpa="false" schemaversion="5">
+<suite id="s1" name="02 Tasks Tests" source="/Users/richasahu/learn_cucumber_robotframework/task-manager/robot-tests/tests/02_tasks_tests.robot">
+<kw name="Run Keywords" owner="BuiltIn" type="SETUP">
+<kw name="Open Browser With Webdriver Manager" owner="browser_setup">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T17:56:02.510313" level="INFO">====== WebDriver manager ======</msg>
+<msg time="2026-06-15T17:56:02.654553" level="INFO">Driver [/Users/richasahu/.wdm/drivers/chromedriver/mac-arm64/149.0.7827.115/chromedriver-mac-arm64/chromedriver] found in cache by browser version</msg>
+<msg time="2026-06-15T17:56:02.654889" level="INFO">${service} = &lt;selenium.webdriver.chrome.service.Service object at 0x103e18ad0&gt;</msg>
+<var>${service}</var>
+<arg>__import__('selenium.webdriver.chrome.service', fromlist=['Service']).Service(__import__('webdriver_manager.chrome', fromlist=['ChromeDriverManager']).ChromeDriverManager().install())</arg>
+<arg>modules=selenium.webdriver.chrome.service, webdriver_manager.chrome</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.485752" elapsed="0.169159"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T17:56:02.656002" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x1037e1d30&gt;</msg>
+<var>${options}</var>
+<arg>__import__('selenium.webdriver', fromlist=['ChromeOptions']).ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.655101" elapsed="0.000918"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.656084" elapsed="0.000137"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.656272" elapsed="0.000105"/>
+</kw>
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:02.657178" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>options=${options}</arg>
+<arg>service=${service}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.656442" elapsed="0.657902"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1400</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.314582" elapsed="0.020883"/>
+</kw>
+<doc>Launch Chrome using webdriver-manager for automatic driver handling</doc>
+<status status="PASS" start="2026-06-15T17:56:02.485675" elapsed="0.849893"/>
+</kw>
+<kw name="Navigate To Login Page" owner="login_page">
+<kw name="Delete All Cookies" owner="SeleniumLibrary">
+<doc>Deletes all cookies.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.335870" elapsed="0.002359"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:03.338424" level="INFO">Opening url 'http://localhost:8080/login.html'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.338314" elapsed="0.454209"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.792646" elapsed="0.010413"/>
+</kw>
+<doc>Open the login page and wait for it to be ready</doc>
+<status status="PASS" start="2026-06-15T17:56:03.335734" elapsed="0.467402"/>
+</kw>
+<kw name="Login With Credentials" owner="login_page">
+<kw name="Enter Username" owner="login_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.803490" elapsed="0.013675"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:03.817422" level="INFO">Typing text 'admin' into text field 'id:username'.</msg>
+<arg>${USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.817274" elapsed="0.044281"/>
+</kw>
+<arg>${username}</arg>
+<status status="PASS" start="2026-06-15T17:56:03.803392" elapsed="0.058222"/>
+</kw>
+<kw name="Enter Password" owner="login_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.861821" elapsed="0.010012"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:03.872049" level="INFO">Typing text 'password123' into text field 'id:password'.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.871920" elapsed="0.020956"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2026-06-15T17:56:03.861702" elapsed="0.031229"/>
+</kw>
+<kw name="Click Sign In" owner="login_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:03.893221" level="INFO">Clicking button 'id:login-btn'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:03.893111" elapsed="0.107797"/>
+</kw>
+<status status="PASS" start="2026-06-15T17:56:03.893024" elapsed="0.108008"/>
+</kw>
+<arg>admin</arg>
+<arg>password123</arg>
+<doc>Full login action — type username, password, click Sign In</doc>
+<status status="PASS" start="2026-06-15T17:56:03.803258" elapsed="0.197812"/>
+</kw>
+<kw name="Login Should Succeed" owner="login_page">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tasks.html</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.001315" elapsed="0.001934"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.009790" level="INFO">Element 'id:logout-btn' is displayed.</msg>
+<arg>${LOGOUT_BTN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.003360" elapsed="0.006481"/>
+</kw>
+<doc>Assert redirect to tasks page happened</doc>
+<status status="PASS" start="2026-06-15T17:56:04.001200" elapsed="0.008691"/>
+</kw>
+<arg>Open Browser With Webdriver Manager</arg>
+<arg>AND</arg>
+<arg>Navigate To Login Page</arg>
+<arg>AND</arg>
+<arg>Login With Credentials</arg>
+<arg>admin</arg>
+<arg>password123</arg>
+<arg>AND</arg>
+<arg>Login Should Succeed</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.485424" elapsed="1.524499"/>
+</kw>
+<test id="s1-t1" name="TC01 Tasks Page Loads After Login" line="22">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.010266" elapsed="0.015209"/>
+</kw>
+<kw name="Tasks Page Should Be Loaded" owner="tasks_page">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tasks.html</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.026080" elapsed="0.001751"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.031632" level="INFO">Element 'id:logout-btn' is displayed.</msg>
+<arg>${LOGOUT_BTN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.027917" elapsed="0.003744"/>
+</kw>
+<doc>Confirm we are on the tasks page and welcome bar is visible</doc>
+<status status="PASS" start="2026-06-15T17:56:04.025775" elapsed="0.005923"/>
+</kw>
+<kw name="Welcome Message Should Show" owner="tasks_page">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.039455" level="INFO">${text} = admin</msg>
+<var>${text}</var>
+<arg>${USERNAME_DISPLAY}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.032117" elapsed="0.007362"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${text}</arg>
+<arg>${username}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.039566" elapsed="0.000212"/>
+</kw>
+<arg>admin</arg>
+<status status="PASS" start="2026-06-15T17:56:04.031808" elapsed="0.008004"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-06-15T17:56:04.009999" elapsed="0.029894"/>
+</test>
+<test id="s1-t2" name="TC02 Add A Single Task" line="27">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.040161" elapsed="0.012121"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.052587" elapsed="0.012322"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.065141" level="INFO">Typing text 'Buy groceries' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.065007" elapsed="0.024732"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.089955" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.089837" elapsed="0.034860"/>
+</kw>
+<arg>Buy groceries</arg>
+<status status="PASS" start="2026-06-15T17:56:04.052447" elapsed="0.072317"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.125180" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Buy groceries']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.125023" elapsed="0.000170"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.125243" elapsed="0.006163"/>
+</kw>
+<arg>Buy groceries</arg>
+<status status="PASS" start="2026-06-15T17:56:04.124889" elapsed="0.006566"/>
+</kw>
+<kw name="Task Count Should Be" owner="tasks_page">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.138036" level="INFO">${actual} = 1</msg>
+<var>${actual}</var>
+<arg>${TASK_COUNT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.131665" elapsed="0.006393"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.138142" elapsed="0.000199"/>
+</kw>
+<arg>1</arg>
+<status status="PASS" start="2026-06-15T17:56:04.131552" elapsed="0.006831"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-06-15T17:56:04.040021" elapsed="0.098509"/>
+</test>
+<test id="s1-t3" name="TC03 Input Is Cleared After Adding Task" line="33">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.138885" elapsed="0.012327"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.151581" elapsed="0.014908"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.166722" level="INFO">Typing text 'Read a book' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.166587" elapsed="0.023175"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.189971" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.189856" elapsed="0.020408"/>
+</kw>
+<arg>Read a book</arg>
+<status status="PASS" start="2026-06-15T17:56:04.151419" elapsed="0.058904"/>
+</kw>
+<kw name="Input Should Be Empty" owner="tasks_page">
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.214434" level="INFO">${value} = </msg>
+<var>${value}</var>
+<arg>${TASK_INPUT}</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.210576" elapsed="0.003872"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.214686" level="INFO">Length is 0.</msg>
+<arg>${value}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.214498" elapsed="0.000205"/>
+</kw>
+<status status="PASS" start="2026-06-15T17:56:04.210460" elapsed="0.004270"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:04.138687" elapsed="0.076104"/>
+</test>
+<test id="s1-t4" name="TC04 Add Multiple Tasks" line="38">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.215030" elapsed="0.015946"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.231291" elapsed="0.011919"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.243447" level="INFO">Typing text 'Task Alpha' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.243304" elapsed="0.023564"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.267118" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.266982" elapsed="0.019458"/>
+</kw>
+<arg>Task Alpha</arg>
+<status status="PASS" start="2026-06-15T17:56:04.231146" elapsed="0.055358"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.286761" elapsed="0.013082"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.300055" level="INFO">Typing text 'Task Beta' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.299930" elapsed="0.016504"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.316662" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.316535" elapsed="0.019867"/>
+</kw>
+<arg>Task Beta</arg>
+<status status="PASS" start="2026-06-15T17:56:04.286637" elapsed="0.049827"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.336718" elapsed="0.008396"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.345303" level="INFO">Typing text 'Task Gamma' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.345191" elapsed="0.015135"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.360527" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.360412" elapsed="0.018809"/>
+</kw>
+<arg>Task Gamma</arg>
+<status status="PASS" start="2026-06-15T17:56:04.336593" elapsed="0.042688"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.379684" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Task Alpha']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.379543" elapsed="0.000153"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.379742" elapsed="0.005514"/>
+</kw>
+<arg>Task Alpha</arg>
+<status status="PASS" start="2026-06-15T17:56:04.379422" elapsed="0.005888"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.385671" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Task Beta']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.385542" elapsed="0.000140"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.385728" elapsed="0.005193"/>
+</kw>
+<arg>Task Beta</arg>
+<status status="PASS" start="2026-06-15T17:56:04.385429" elapsed="0.005535"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.391299" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Task Gamma']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.391175" elapsed="0.000135"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.391350" elapsed="0.004727"/>
+</kw>
+<arg>Task Gamma</arg>
+<status status="PASS" start="2026-06-15T17:56:04.391075" elapsed="0.005034"/>
+</kw>
+<kw name="Task Count Should Be" owner="tasks_page">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.400626" level="INFO">${actual} = 3</msg>
+<var>${actual}</var>
+<arg>${TASK_COUNT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.396294" elapsed="0.004347"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.400694" elapsed="0.000151"/>
+</kw>
+<arg>3</arg>
+<status status="PASS" start="2026-06-15T17:56:04.396198" elapsed="0.004675"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:04.214894" elapsed="0.186044"/>
+</test>
+<test id="s1-t5" name="TC05 Add Task Via Enter Key" line="48">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.401174" elapsed="0.013453"/>
+</kw>
+<kw name="Add Task Via Enter Key" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.414924" elapsed="0.009510"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.424604" level="INFO">Typing text 'Enter key task' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.424501" elapsed="0.027863"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.452592" level="INFO">Sending key(s) ('RETURN',) to id:task-input element.</msg>
+<msg time="2026-06-15T17:56:04.723336" level="INFO">Pressing special key RETURN to element.</msg>
+<msg time="2026-06-15T17:56:04.723463" level="INFO">Releasing special key RETURN.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>RETURN</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.452453" elapsed="0.277013"/>
+</kw>
+<arg>Enter key task</arg>
+<status status="PASS" start="2026-06-15T17:56:04.414785" elapsed="0.314824"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.730570" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Enter key task']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.730224" elapsed="0.000373"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.730707" elapsed="0.011135"/>
+</kw>
+<arg>Enter key task</arg>
+<status status="PASS" start="2026-06-15T17:56:04.729908" elapsed="0.012007"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:04.401035" elapsed="0.341005"/>
+</test>
+<test id="s1-t6" name="TC06 Empty Submit Shows Validation Error" line="53">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.742463" elapsed="0.016068"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.758872" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.758693" elapsed="0.028847"/>
+</kw>
+<kw name="Task Error Should Be Visible" owner="tasks_page">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.793864" level="INFO">Element 'id:error-msg' is displayed.</msg>
+<arg>${ERROR_MSG}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.787867" elapsed="0.006051"/>
+</kw>
+<status status="PASS" start="2026-06-15T17:56:04.787729" elapsed="0.006241"/>
+</kw>
+<tag>regression</tag>
+<tag>validation</tag>
+<status status="PASS" start="2026-06-15T17:56:04.742221" elapsed="0.051830"/>
+</test>
+<test id="s1-t7" name="TC07 Delete A Task" line="58">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.794308" elapsed="0.014311"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.809045" elapsed="0.011168"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.820436" level="INFO">Typing text 'Task to delete' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.820300" elapsed="0.025641"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.846168" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.846033" elapsed="0.019743"/>
+</kw>
+<arg>Task to delete</arg>
+<status status="PASS" start="2026-06-15T17:56:04.808815" elapsed="0.057025"/>
+</kw>
+<kw name="Delete Task" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.866369" level="INFO">${delete_btn} = xpath://span[@class='task-text'][normalize-space()='Task to delete']/../button[@class='delete-btn']</msg>
+<var>${delete_btn}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']/../button[@class='delete-btn']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.866184" elapsed="0.000203"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${delete_btn}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.866459" elapsed="0.010057"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.876720" level="INFO">Clicking element 'xpath://span[@class='task-text'][normalize-space()='Task to delete']/../button[@class='delete-btn']'.</msg>
+<arg>${delete_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.876600" elapsed="0.017567"/>
+</kw>
+<arg>Task to delete</arg>
+<status status="PASS" start="2026-06-15T17:56:04.866010" elapsed="0.028215"/>
+</kw>
+<kw name="Task Should Not Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:04.894612" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Task to delete']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.894478" elapsed="0.000146"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${SHORT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.894666" elapsed="0.003196"/>
+</kw>
+<arg>Task to delete</arg>
+<status status="PASS" start="2026-06-15T17:56:04.894356" elapsed="0.003536"/>
+</kw>
+<kw name="Task Count Should Be" owner="tasks_page">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.902425" level="INFO">${actual} = 0</msg>
+<var>${actual}</var>
+<arg>${TASK_COUNT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.898065" elapsed="0.004381"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.902511" elapsed="0.000149"/>
+</kw>
+<arg>0</arg>
+<status status="PASS" start="2026-06-15T17:56:04.897979" elapsed="0.004722"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-06-15T17:56:04.794163" elapsed="0.108612"/>
+</test>
+<test id="s1-t8" name="TC08 Delete One Task Leaves Others" line="65">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.903058" elapsed="0.012618"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.916068" elapsed="0.009653"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.925930" level="INFO">Typing text 'First' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.925807" elapsed="0.022655"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.948784" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.948597" elapsed="0.019053"/>
+</kw>
+<arg>First</arg>
+<status status="PASS" start="2026-06-15T17:56:04.915856" elapsed="0.051854"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.967965" elapsed="0.011899"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.980074" level="INFO">Typing text 'Middle' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.979948" elapsed="0.015692"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:04.995856" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:04.995735" elapsed="0.019719"/>
+</kw>
+<arg>Middle</arg>
+<status status="PASS" start="2026-06-15T17:56:04.967841" elapsed="0.047681"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.015961" elapsed="0.008389"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.024576" level="INFO">Typing text 'Last' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.024446" elapsed="0.013963"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.038664" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.038563" elapsed="0.018711"/>
+</kw>
+<arg>Last</arg>
+<status status="PASS" start="2026-06-15T17:56:05.015785" elapsed="0.041578"/>
+</kw>
+<kw name="Delete Task" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.057932" level="INFO">${delete_btn} = xpath://span[@class='task-text'][normalize-space()='Middle']/../button[@class='delete-btn']</msg>
+<var>${delete_btn}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']/../button[@class='delete-btn']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.057744" elapsed="0.000207"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${delete_btn}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.058002" elapsed="0.005498"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.063666" level="INFO">Clicking element 'xpath://span[@class='task-text'][normalize-space()='Middle']/../button[@class='delete-btn']'.</msg>
+<arg>${delete_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.063569" elapsed="0.015800"/>
+</kw>
+<arg>Middle</arg>
+<status status="PASS" start="2026-06-15T17:56:05.057553" elapsed="0.021872"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.079817" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='First']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.079683" elapsed="0.000145"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.079867" elapsed="0.005243"/>
+</kw>
+<arg>First</arg>
+<status status="PASS" start="2026-06-15T17:56:05.079562" elapsed="0.005592"/>
+</kw>
+<kw name="Task Should Not Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.085498" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Middle']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.085379" elapsed="0.000130"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${SHORT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.085558" elapsed="0.002974"/>
+</kw>
+<arg>Middle</arg>
+<status status="PASS" start="2026-06-15T17:56:05.085271" elapsed="0.003290"/>
+</kw>
+<kw name="Task Should Be In List" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.088822" level="INFO">${locator} = xpath://span[@class='task-text'][normalize-space()='Last']</msg>
+<var>${locator}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.088727" elapsed="0.000105"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.088874" elapsed="0.005146"/>
+</kw>
+<arg>Last</arg>
+<status status="PASS" start="2026-06-15T17:56:05.088639" elapsed="0.005424"/>
+</kw>
+<kw name="Task Count Should Be" owner="tasks_page">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.098055" level="INFO">${actual} = 2</msg>
+<var>${actual}</var>
+<arg>${TASK_COUNT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.094270" elapsed="0.003798"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.098110" elapsed="0.000124"/>
+</kw>
+<arg>2</arg>
+<status status="PASS" start="2026-06-15T17:56:05.094167" elapsed="0.004095"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:04.902872" elapsed="0.195459"/>
+</test>
+<test id="s1-t9" name="TC09 Empty State Visible When All Tasks Deleted" line="76">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.098615" elapsed="0.009621"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.108540" elapsed="0.012803"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.121582" level="INFO">Typing text 'Only task' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.121447" elapsed="0.023483"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.145141" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.145023" elapsed="0.019973"/>
+</kw>
+<arg>Only task</arg>
+<status status="PASS" start="2026-06-15T17:56:05.108397" elapsed="0.056661"/>
+</kw>
+<kw name="Delete Task" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.165619" level="INFO">${delete_btn} = xpath://span[@class='task-text'][normalize-space()='Only task']/../button[@class='delete-btn']</msg>
+<var>${delete_btn}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']/../button[@class='delete-btn']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.165442" elapsed="0.000209"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${delete_btn}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.165818" elapsed="0.009832"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.175868" level="INFO">Clicking element 'xpath://span[@class='task-text'][normalize-space()='Only task']/../button[@class='delete-btn']'.</msg>
+<arg>${delete_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.175744" elapsed="0.015482"/>
+</kw>
+<arg>Only task</arg>
+<status status="PASS" start="2026-06-15T17:56:05.165249" elapsed="0.026047"/>
+</kw>
+<kw name="Empty State Should Be Visible" owner="tasks_page">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.196347" level="INFO">Element 'id:empty-state' is displayed.</msg>
+<arg>${EMPTY_STATE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.191553" elapsed="0.004822"/>
+</kw>
+<status status="PASS" start="2026-06-15T17:56:05.191427" elapsed="0.004977"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:05.098431" elapsed="0.098044"/>
+</test>
+<test id="s1-t10" name="TC10 Mark Task As Done" line="82">
+<kw name="Reload Page" owner="SeleniumLibrary" type="SETUP">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.196732" elapsed="0.012561"/>
+</kw>
+<kw name="Add Task" owner="tasks_page">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${TASK_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.209594" elapsed="0.011726"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.221550" level="INFO">Typing text 'Finish report' into text field 'id:task-input'.</msg>
+<arg>${TASK_INPUT}</arg>
+<arg>${task_text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.221412" elapsed="0.020540"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.242171" level="INFO">Clicking button 'id:add-btn'.</msg>
+<arg>${ADD_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.242049" elapsed="0.019203"/>
+</kw>
+<arg>Finish report</arg>
+<status status="PASS" start="2026-06-15T17:56:05.209462" elapsed="0.051847"/>
+</kw>
+<kw name="Toggle Task Done" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.261695" level="INFO">${checkbox} = xpath://span[@class='task-text'][normalize-space()='Finish report']/../input[@type='checkbox']</msg>
+<var>${checkbox}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']/../input[@type='checkbox']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.261559" elapsed="0.000148"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.261827" level="INFO">Clicking element 'xpath://span[@class='task-text'][normalize-space()='Finish report']/../input[@type='checkbox']'.</msg>
+<arg>${checkbox}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.261749" elapsed="0.024406"/>
+</kw>
+<arg>Finish report</arg>
+<status status="PASS" start="2026-06-15T17:56:05.261437" elapsed="0.024779"/>
+</kw>
+<kw name="Task Should Be Marked Done" owner="tasks_page">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T17:56:05.286605" level="INFO">${row} = xpath://span[@class='task-text'][normalize-space()='Finish report']/..</msg>
+<var>${row}</var>
+<arg>xpath://span[@class='task-text'][normalize-space()='${task_text}']/..</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.286469" elapsed="0.000147"/>
+</kw>
+<kw name="Get Element Attribute" owner="SeleniumLibrary">
+<msg time="2026-06-15T17:56:05.292337" level="INFO">${classes} = task-item done</msg>
+<var>${classes}</var>
+<arg>${row}</arg>
+<arg>class</arg>
+<doc>Returns the value of ``attribute`` from the element ``locator``.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.286659" elapsed="0.005698"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${classes}</arg>
+<arg>done</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.292433" elapsed="0.000144"/>
+</kw>
+<arg>Finish report</arg>
+<status status="PASS" start="2026-06-15T17:56:05.286347" elapsed="0.006260"/>
+</kw>
+<tag>regression</tag>
+<status status="PASS" start="2026-06-15T17:56:05.196582" elapsed="0.096097"/>
+</test>
+<kw name="Close Browser Safely" owner="browser_setup" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.293154" elapsed="0.071609"/>
+</kw>
+<arg>Close All Browsers</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-15T17:56:05.293046" elapsed="0.071772"/>
+</kw>
+<status status="PASS" start="2026-06-15T17:56:05.292968" elapsed="0.071883"/>
+</kw>
+<doc>Tasks page tests — covers add, delete, validation,
+checkbox, and edge cases. Requires login first.</doc>
+<status status="PASS" start="2026-06-15T17:56:02.398427" elapsed="2.966440"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="7" fail="0" skip="0">regression</stat>
+<stat pass="3" fail="0" skip="0">smoke</stat>
+<stat pass="1" fail="0" skip="0">validation</stat>
+</tag>
+<suite>
+<stat name="02 Tasks Tests" id="s1" pass="10" fail="0" skip="0">02 Tasks Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

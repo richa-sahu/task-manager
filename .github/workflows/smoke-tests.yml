@@ -1,0 +1,230 @@
+name: Smoke Tests — All Frameworks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:        # allow manual trigger from GitHub UI
+
+jobs:
+
+  # ──────────────────────────────────────────────────────────────
+  # STAGE 1 — Deploy app to kind cluster
+  # Shared across all three test jobs via a reusable setup step
+  # ──────────────────────────────────────────────────────────────
+
+  robot-smoke:
+    name: Robot Framework — Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: task-manager
+          version: v0.24.0
+
+      - name: Build Docker image
+        run: docker build -t task-manager:v1 .
+
+      - name: Load image into kind
+        run: kind load docker-image task-manager:v1 --name task-manager
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Wait for deployment to be ready
+        run: |
+          kubectl rollout status deployment/task-manager --timeout=120s
+          kubectl get pods
+          kubectl get service task-manager
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Robot Framework dependencies
+        run: |
+          cd robot-tests
+          pip install -r requirements.txt
+
+      - name: Install Chrome and ChromeDriver
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Robot smoke tests
+        run: |
+          cd robot-tests
+          robot \
+            --outputdir results \
+            --include smoke \
+            --variable BASE_URL:http://localhost:30080 \
+            --variable HEADLESS:True \
+            tests/
+
+      - name: Upload Robot results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robot-results
+          path: robot-tests/results/
+          retention-days: 7
+
+  # ──────────────────────────────────────────────────────────────
+
+  cucumber-smoke:
+    name: Cucumber (pytest-bdd) — Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: task-manager
+          version: v0.24.0
+
+      - name: Build Docker image
+        run: docker build -t task-manager:v1 .
+
+      - name: Load image into kind
+        run: kind load docker-image task-manager:v1 --name task-manager
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Wait for deployment to be ready
+        run: kubectl rollout status deployment/task-manager --timeout=120s
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Cucumber dependencies
+        run: |
+          cd cucumber-tests
+          pip install -r requirements.txt
+
+      - name: Install Chrome and ChromeDriver
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Cucumber smoke tests
+        env:
+          BASE_URL: http://localhost:30080
+        run: |
+          cd cucumber-tests
+          pytest tests/ \
+            -m smoke \
+            -v \
+            --html=reports/report.html \
+            --self-contained-html \
+            --alluredir=reports/allure-results
+
+      - name: Upload Cucumber results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cucumber-results
+          path: cucumber-tests/reports/
+          retention-days: 7
+
+  # ──────────────────────────────────────────────────────────────
+
+  playwright-smoke:
+    name: Playwright — Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: task-manager
+          version: v0.24.0
+
+      - name: Build Docker image
+        run: docker build -t task-manager:v1 .
+
+      - name: Load image into kind
+        run: kind load docker-image task-manager:v1 --name task-manager
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Wait for deployment to be ready
+        run: kubectl rollout status deployment/task-manager --timeout=120s
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright dependencies
+        run: |
+          cd playwright-tests
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run Playwright smoke tests
+        env:
+          BASE_URL: http://localhost:30080
+        run: |
+          cd playwright-tests
+          pytest tests/ \
+            -m smoke \
+            -v \
+            --html=reports/report.html \
+            --self-contained-html \
+            --alluredir=reports/allure-results
+
+      - name: Upload Playwright results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results
+          path: playwright-tests/reports/
+          retention-days: 7
+
+  # ──────────────────────────────────────────────────────────────
+  # STAGE 2 — Summary job, runs after all three
+  # ──────────────────────────────────────────────────────────────
+
+  summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [ robot-smoke, cucumber-smoke, playwright-smoke ]
+    if: always()
+
+    steps:
+      - name: Check results
+        run: |
+          echo "══════════════════════════════════════"
+          echo "  Smoke Test Results"
+          echo "══════════════════════════════════════"
+          echo "  Robot Framework : ${{ needs.robot-smoke.result }}"
+          echo "  Cucumber        : ${{ needs.cucumber-smoke.result }}"
+          echo "  Playwright      : ${{ needs.playwright-smoke.result }}"
+          echo "══════════════════════════════════════"
+          if [ "${{ needs.robot-smoke.result }}"     != "success" ] || \
+             [ "${{ needs.cucumber-smoke.result }}"  != "success" ] || \
+             [ "${{ needs.playwright-smoke.result }}" != "success" ]; then
+            echo "One or more suites failed."
+            exit 1
+          fi
+          echo "All suites passed."

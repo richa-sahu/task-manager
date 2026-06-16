@@ -1,0 +1,1 @@
+{"uuid": "205d595e-69e3-4988-ab33-486b4edf82e9", "befores": [{"name": "pytestbdd_stepdef_given_I am on the login page", "status": "passed", "start": 1781515191556, "stop": 1781515191556}], "afters": [{"name": "pytestbdd_stepdef_given_I am on the login page::<lambda>", "start": 1781515191664}], "start": 1781515191556, "stop": 1781515191664}

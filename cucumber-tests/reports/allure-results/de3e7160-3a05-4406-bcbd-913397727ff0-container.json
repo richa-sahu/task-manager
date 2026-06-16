@@ -1,0 +1,1 @@
+{"uuid": "5503ba6a-04b2-40f6-875b-7c716d7ab0f5", "befores": [{"name": "pytestbdd_stepdef_then_the empty state should be visible", "status": "passed", "start": 1781514631459, "stop": 1781514631459}], "afters": [{"name": "pytestbdd_stepdef_then_the empty state should be visible::<lambda>", "start": 1781514631466}], "start": 1781514631459, "stop": 1781514631466}

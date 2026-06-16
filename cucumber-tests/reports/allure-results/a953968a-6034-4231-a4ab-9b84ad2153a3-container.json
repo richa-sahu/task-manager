@@ -1,0 +1,1 @@
+{"uuid": "4de44e16-4bac-4d8a-87c1-a4fdfd18e4f9", "befores": [{"name": "pytestbdd_stepdef_then_I should be redirected to the tasks page", "status": "passed", "start": 1781514608618, "stop": 1781514608618}], "afters": [{"name": "pytestbdd_stepdef_then_I should be redirected to the tasks page::<lambda>", "start": 1781514608657}], "start": 1781514608618, "stop": 1781514608657}

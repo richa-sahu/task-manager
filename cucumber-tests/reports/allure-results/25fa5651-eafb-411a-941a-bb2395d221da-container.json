@@ -1,0 +1,1 @@
+{"uuid": "13b359d4-a219-434d-8cb7-6f2bd5f73bb2", "befores": [{"name": "pytestbdd_stepdef_then_the page title should be \"{title}\"", "status": "passed", "start": 1781515192041, "stop": 1781515192041}], "afters": [{"name": "pytestbdd_stepdef_then_the page title should be \"{title}\"::<lambda>", "start": 1781515192042}], "start": 1781515192041, "stop": 1781515192042}
