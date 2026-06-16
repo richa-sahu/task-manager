@@ -80,7 +80,7 @@ jobs:
         run: |
           pip install allure-robotframework
           cd robot-tests
-          python -m allure_robotframework --dir results/allure-results results/output.xml
+          allure-robotframework --dir results/allure-results results/output.xml
 
       - name: Upload Robot Allure results
         uses: actions/upload-artifact@v4
